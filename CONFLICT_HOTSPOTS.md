@@ -475,13 +475,17 @@ at the end of the file.
 **What we changed:** Rewrote the top half for Blueshell development:
 introduced the `ptyxis-port` branch, building with GTK/libadwaita and Ptyxis
 agent dependencies, the testing architecture, and the contribute-compute appeal,
-while delegating the remainder to upstream's developer guide.
+while delegating the remainder to upstream's developer guide. Added a CI
+workflow table listing all fork-owned `.github/workflows/*.yml` files; patch
+size grew to ~132 lines; budget raised from 101 to 132 in
+`scripts/conflict-hotspots-budget.tsv` for that reason.
 
 **Why it can break:** Upstream updates build commands, dependencies, or
 document layout.
 
 **Resolution recipe:** Preserve Blueshell-specific building and architecture
-notes at the top; incorporate any upstream build system updates below.
+notes at the top; incorporate any upstream build system updates below. Keep
+the CI workflow table synchronized with the workflow directory.
 
 ---
 
