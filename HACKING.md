@@ -52,9 +52,12 @@ All Ptyxis UI code lives under `src/apprt/gtk/`:
 
 | Path | Purpose |
 | --- | --- |
+| `class/agent_monitor.zig` | Agent awareness (RFC #22) — foreground-process detection, PTY sampling, badge, notification tint |
+| `class/osc_palette.zig` | OSC palette injection handler for per-tab palette overrides |
 | `class/preferences_window.zig` | Full preferences window — palette, font, cursor, behavior, shortcuts, profiles |
 | `class/profile_editor.zig` | Per-profile editor dialog |
 | `class/profile_store.zig` | Profile CRUD — snapshot files in `~/.config/ghostty/profiles/` |
+| `class/preferences_logic.zig` | Preference UI logic — config bridge, profile mappings, real-config-parser round trips |
 | `class/config_bridge.zig` | Read/write individual keys in a Ghostty config file |
 | `class/palette.zig` | Palette data model; `palettes_embed.zig` embeds the Gogh JSON at build time |
 | `class/container_client.zig` | D-Bus ContainerClient — ListContainers / CreatePty / Spawn |
@@ -63,6 +66,34 @@ All Ptyxis UI code lives under `src/apprt/gtk/`:
 | `ui/1.5/preferences-window.blp` | Blueprint for the preferences window |
 | `ui/1.5/profile-editor.blp` | Blueprint for the profile editor |
 | `third_party/ptyxis-agent/` | Bundled ptyxis-agent (standalone meson build) |
+
+## CI workflows (fork-owned)
+
+Every `.github/workflows/*.yml` file in this fork is listed below so reviewers
+can see the complete CI surface at a glance.
+
+| File | Purpose |
+| --- | --- |
+| `clean-artifacts.yml` | Clean up old CI artifacts |
+| `flatpak.yml` | Build and test Flatpak |
+| `ghostty-ptyxis.yml` | Build Ghostty with Ptyxis patches |
+| `milestone.yml` | Milestone automation |
+| `nix.yml` | Nix flake checks |
+| `ptyxis-tests.yml` | Unit + integration tests for Ptyxis UI (fmt, unit, smoke, walkthrough) |
+| `publish-flatpak.yml` | Publish Flatpak to Flathub |
+| `publish-ghostty-flatpak.yml` | Publish Ghostty Flatpak |
+| `publish-tag.yml` | Publish tagged releases |
+| `release-tag.yml` | Release tag automation |
+| `release-tip.yml` | Rolling tip releases |
+| `snap.yml` | Snap build |
+| `test.yml` | Upstream test suite (gated to ghostty-org/ghostty) |
+| `update-colorschemes.yml` | Update color schemes |
+| `upstream-sync.yml` | Automated upstream rebase |
+| `vouch-check-issue.yml` | Vouch check for issues |
+| `vouch-check-pr.yml` | Vouch check for PRs |
+| `vouch-manage-by-discussion.yml` | Manage vouch via discussion |
+| `vouch-manage-by-issue.yml` | Manage vouch via issue |
+| `vouch-sync-codeowners.yml` | Sync CODEOWNERS with vouch list |
 
 ## Building ptyxis-agent
 
